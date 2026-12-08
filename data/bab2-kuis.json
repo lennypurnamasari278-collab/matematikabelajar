@@ -1,0 +1,88 @@
+{
+ "judul": "Kuis Akhir Bab 2",
+ "soal": [
+  {
+   "tingkat": "Mudah",
+   "tanya": "Jarak titik $A(1,2)$ ke titik $B(4,6)$ adalah ...",
+   "opsi": [
+    "5",
+    "7",
+    "25",
+    "3"
+   ],
+   "kunci": 0,
+   "cek": "Math.hypot(4-1,6-2)",
+   "pembahasan": [
+    "Rumus jarak: $d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.",
+    "$d=\\sqrt{3^2+4^2}=\\sqrt{25}=5$."
+   ]
+  },
+  {
+   "tingkat": "Mudah",
+   "tanya": "Pada segitiga siku-siku, sisi di depan sudut $\\alpha$ panjangnya 5 dan sisi miringnya 13. Panjang sisi di samping $\\alpha$ adalah ...",
+   "opsi": [
+    "12",
+    "8",
+    "18",
+    "144"
+   ],
+   "kunci": 0,
+   "cek": "Math.sqrt(13*13-5*5)",
+   "pembahasan": [
+    "Gunakan teorema Pythagoras: $\\text{samping}^2=13^2-5^2$.",
+    "$\\text{samping}^2=169-25=144$, sehingga sisi samping $=12$."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Jika $\\cos\\theta=0{,}6$ dan $\\theta$ berada di kuadran IV, nilai $\\sin\\theta$ adalah ...",
+   "opsi": [
+    "-0.8",
+    "0.8",
+    "-0.6",
+    "0.6"
+   ],
+   "kunci": 0,
+   "cek": "-Math.sqrt(1-0.6*0.6)",
+   "pembahasan": [
+    "Identitas: $\\sin^2\\theta+\\cos^2\\theta=1$, sehingga $\\sin^2\\theta=1-0{,}36=0{,}64$.",
+    "Jadi $\\sin\\theta=\\pm 0{,}8$.",
+    "Di kuadran IV sinus negatif, maka $\\sin\\theta=-0{,}8$."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Pada segitiga $ABC$, $a=5$, $b=8$, dan $C=60^\\circ$. Panjang sisi $c$ adalah ...",
+   "opsi": [
+    "7",
+    "9",
+    "13",
+    "6"
+   ],
+   "kunci": 0,
+   "cek": "Math.sqrt(25+64-2*5*8*Math.cos(Math.PI/3))",
+   "pembahasan": [
+    "Aturan kosinus: $c^2=a^2+b^2-2ab\\cos C$.",
+    "$c^2=25+64-2\\cdot 5\\cdot 8\\cdot\\frac12=89-40=49$.",
+    "Jadi $c=7$."
+   ]
+  },
+  {
+   "tingkat": "Sulit",
+   "tanya": "Untuk $0^\\circ\\le x\\le 360^\\circ$, jumlah semua penyelesaian persamaan $2\\sin x=1$ adalah ... derajat.",
+   "opsi": [
+    "180",
+    "30",
+    "210",
+    "360"
+   ],
+   "kunci": 0,
+   "cek": "Array.from({length:361},(_,x)=>x).filter(x=>Math.abs(2*Math.sin(x*Math.PI/180)-1)<1e-9).reduce((a,b)=>a+b,0)",
+   "pembahasan": [
+    "$2\\sin x=1$ berarti $\\sin x=\\frac12=\\sin 30^\\circ$.",
+    "Penyelesaian: $x=30^\\circ$ atau $x=180^\\circ-30^\\circ=150^\\circ$ (keduanya dalam rentang).",
+    "Jumlahnya $30^\\circ+150^\\circ=180^\\circ$."
+   ]
+  }
+ ]
+}

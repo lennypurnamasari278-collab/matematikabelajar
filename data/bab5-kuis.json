@@ -1,0 +1,88 @@
+{
+ "judul": "Kuis Akhir Bab 5",
+ "soal": [
+  {
+   "tingkat": "Mudah",
+   "tanya": "Bilangan biner 1011 sama dengan bilangan desimal ...",
+   "cek": "parseInt('1011',2)",
+   "opsi": [
+    "11",
+    "13",
+    "9",
+    "10"
+   ],
+   "kunci": 0,
+   "pembahasan": [
+    "Nilai tempat biner dari kanan: $1,2,4,8$.",
+    "$1011_2=1\\cdot8+0\\cdot4+1\\cdot2+1\\cdot1=8+2+1=11$."
+   ]
+  },
+  {
+   "tingkat": "Mudah",
+   "tanya": "Bilangan desimal 100 jika ditulis dalam biner adalah ...",
+   "cek": "Number((100).toString(2))",
+   "opsi": [
+    "1100100",
+    "1100010",
+    "1001100",
+    "1110100"
+   ],
+   "kunci": 0,
+   "pembahasan": [
+    "Bagi 100 dengan 2 berulang dan catat sisanya: $100,50,25,12,6,3,1$ memberi sisa $0,0,1,0,0,1,1$.",
+    "Baca sisa dari bawah ke atas: $1100100_2$.",
+    "Periksa: $64+32+4=100$."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Bentuk sederhana dari A + A'·B (A' adalah komplemen A) adalah ...",
+   "uji": "(()=>{const T=(a,b)=>a||(!a&&b);const F=[(a,b)=>a||b,(a,b)=>a&&b,(a,b)=>!a||b,(a,b)=>b];return F.map((f,i)=>[true,false].every(a=>[true,false].every(b=>f(a,b)===T(a,b)))?i:-1).filter(i=>i>=0)})()",
+   "opsi": [
+    "A + B",
+    "A·B",
+    "A' + B",
+    "B"
+   ],
+   "kunci": 0,
+   "pembahasan": [
+    "Pakai hukum distributif kedua: A + A'·B = (A + A')·(A + B).",
+    "Karena A + A' = 1, hasilnya 1·(A + B) = A + B.",
+    "Cek dengan tabel: pada A = 1 nilainya 1 (sama dengan A + B), dan pada A = 0 nilainya B (sama dengan A + B)."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Pada loop for i in 1..20: for j in 1..i: ..., pernyataan di dalam loop dieksekusi sebanyak ... kali.",
+   "cek": "[...Array(20).keys()].reduce((s,i)=>s+(i+1),0)",
+   "opsi": [
+    "210",
+    "200",
+    "400",
+    "190"
+   ],
+   "kunci": 0,
+   "pembahasan": [
+    "Untuk setiap $i$, loop dalam berjalan $i$ kali, sehingga totalnya $1+2+\\dots+20$.",
+    "Deret aritmetika: $\\frac{20\\cdot21}{2}=210$."
+   ]
+  },
+  {
+   "tingkat": "Sulit",
+   "tanya": "Pada RSA dengan p = 3, q = 11, dan e = 3, kunci privat d (dengan 0 < d < φ(n)) yang memenuhi e·d ≡ 1 (mod φ(n)) adalah ...",
+   "cek": "(()=>{for(let d=1;d<20;d++)if((3*d)%20===1)return d})()",
+   "opsi": [
+    "7",
+    "3",
+    "10",
+    "9"
+   ],
+   "kunci": 0,
+   "pembahasan": [
+    "$n=pq=33$ dan $\\varphi(n)=(p-1)(q-1)=2\\cdot10=20$.",
+    "Cari $d$ dengan $3d\\equiv1\\pmod{20}$: $d=7$ karena $3\\cdot7=21=20+1$.",
+    "Nilai $d$ lain yang lebih kecil dari 20 tidak memenuhi, jadi $d=7$."
+   ]
+  }
+ ]
+}

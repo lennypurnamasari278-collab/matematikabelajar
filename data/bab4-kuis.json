@@ -1,0 +1,92 @@
+{
+ "judul": "Kuis Akhir Bab 4",
+ "soal": [
+  {
+   "tingkat": "Mudah",
+   "tanya": "Manakah di bawah ini yang merupakan pernyataan?",
+   "opsi": [
+    "7 adalah bilangan prima",
+    "Tutup pintu itu!",
+    "x + 2 = 5",
+    "Berapa umurmu?"
+   ],
+   "kunci": 0,
+   "uji": "(()=>{const stmt=[true,false,false,false];return stmt.map((b,i)=>b?i:-1).filter(i=>i>=0)})()",
+   "pembahasan": [
+    "Pernyataan adalah kalimat yang pasti bernilai benar atau salah, tetapi tidak keduanya.",
+    "'Tutup pintu itu!' adalah perintah dan 'Berapa umurmu?' adalah pertanyaan, jadi keduanya bukan pernyataan.",
+    "'x + 2 = 5' adalah kalimat terbuka: nilainya belum bisa ditentukan sebelum $x$ diketahui.",
+    "'7 adalah bilangan prima' pasti benar, jadi ini pernyataan."
+   ]
+  },
+  {
+   "tingkat": "Mudah",
+   "tanya": "Banyak baris pada tabel kebenaran untuk pernyataan majemuk yang memuat 3 pernyataan tunggal (p, q, r) adalah ...",
+   "opsi": [
+    "8",
+    "6",
+    "9",
+    "3"
+   ],
+   "kunci": 0,
+   "uji": "(()=>{const o=['8','6','9','3'];return o.map((x,i)=>+x===2**3?i:-1).filter(i=>i>=0)})()",
+   "pembahasan": [
+    "Setiap pernyataan tunggal punya 2 kemungkinan nilai (B atau S).",
+    "Untuk 3 pernyataan tunggal, banyak barisnya $2^3=8$."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Pernyataan yang ekuivalen dengan p → q adalah ...",
+   "opsi": [
+    "¬p ∨ q",
+    "p ∨ ¬q",
+    "¬p ∧ q",
+    "q → p"
+   ],
+   "kunci": 0,
+   "uji": "(()=>{const T=(p,q)=>!p||q;const F=[(p,q)=>!p||q,(p,q)=>p||!q,(p,q)=>!p&&q,(p,q)=>!q||p];return F.map((f,i)=>[true,false].every(p=>[true,false].every(q=>f(p,q)===T(p,q)))?i:-1).filter(i=>i>=0)})()",
+   "pembahasan": [
+    "Implikasi p → q salah hanya pada p = B dan q = S.",
+    "Pernyataan ¬p ∨ q juga salah hanya pada p = B dan q = S (¬p = S dan q = S), sehingga tabelnya sama.",
+    "p ∨ ¬q adalah konvers q → p, dan keduanya berbeda dari p → q (misalnya pada p = S, q = B).",
+    "Jadi p → q ≡ ¬p ∨ q."
+   ]
+  },
+  {
+   "tingkat": "Sedang",
+   "tanya": "Negasi dari pernyataan 'Semua siswa membawa laptop' adalah ...",
+   "opsi": [
+    "Ada siswa yang tidak membawa laptop",
+    "Semua siswa tidak membawa laptop",
+    "Ada siswa yang membawa laptop",
+    "Tidak ada siswa yang membawa laptop"
+   ],
+   "kunci": 0,
+   "uji": "(()=>{const as=[0,1,2,3,4,5,6,7].map(k=>[k&1,k&2,k&4].map(x=>!!x));const T=a=>!a.every(x=>x);const F=[a=>a.some(x=>!x),a=>a.every(x=>!x),a=>a.some(x=>x),a=>a.every(x=>!x)];return F.map((f,i)=>as.every(a=>f(a)===T(a))?i:-1).filter(i=>i>=0)})()",
+   "pembahasan": [
+    "Aturan negasi: ¬∀x P(x) ≡ ∃x ¬P(x).",
+    "'Semua siswa membawa laptop' menjadi salah jika ada satu saja siswa yang tidak membawa laptop.",
+    "Jadi negasinya 'Ada siswa yang tidak membawa laptop'."
+   ]
+  },
+  {
+   "tingkat": "Sulit",
+   "tanya": "Premis 1: p → q. Premis 2: q → r. Premis 3: ¬r. Kesimpulan yang sah adalah ...",
+   "opsi": [
+    "¬p",
+    "p",
+    "q",
+    "r ∨ q"
+   ],
+   "kunci": 0,
+   "uji": "(()=>{const P=(p,q,r)=>(!p||q)&&(!q||r)&&!r;const C=[(p,q,r)=>!p,(p,q,r)=>p,(p,q,r)=>q,(p,q,r)=>r||q];const B=[true,false];return C.map((c,i)=>B.every(p=>B.every(q=>B.every(r=>!P(p,q,r)||c(p,q,r))))?i:-1).filter(i=>i>=0)})()",
+   "pembahasan": [
+    "Dari premis 1 dan 2, silogisme memberi p → r.",
+    "Dengan p → r dan ¬r, modus tollens memberi ¬p.",
+    "Cara lain: ¬r dan q → r memberi ¬q (modus tollens), lalu ¬q dan p → q memberi ¬p.",
+    "Opsi p, q, dan r ∨ q tidak dapat disimpulkan karena semuanya salah pada satu-satunya kondisi saat semua premis benar (p = q = r = S)."
+   ]
+  }
+ ]
+}
